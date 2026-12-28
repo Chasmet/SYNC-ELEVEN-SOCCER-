@@ -1,0 +1,311 @@
+{
+  "player_name": "Joueur Reserve",
+  "shirt_number": 30,
+  "position": "LW",
+  "position_fr": "Ailier gauche / attaquant gauche",
+  "secondary_positions": [
+    "AG",
+    "MG",
+    "BU"
+  ],
+  "height_m": 1.79,
+  "preferred_foot": "right",
+  "preferred_foot_assumption": true,
+  "rating_scale": "0-100",
+  "attributes": {
+    "acceleration": 90,
+    "sprint_speed": 88,
+    "agility": 90,
+    "balance": 86,
+    "dribbling": 89,
+    "ball_control": 87,
+    "finishing": 82,
+    "shot_power": 85,
+    "long_shots": 79,
+    "crossing": 86,
+    "short_passing": 82,
+    "vision": 81,
+    "curve": 85,
+    "volleys": 78,
+    "heading": 72,
+    "weak_foot": 75,
+    "stamina": 85,
+    "strength": 70,
+    "defensive_awareness": 52,
+    "pressing": 78
+  },
+  "notes": "Valeurs proposées pour la jouabilité; pied fort droit supposé pour un ailier inversé; modifiables dans Godot.",
+  "animations": [
+    {
+      "name": "Idle_Naturel",
+      "duration": 2.4,
+      "loop": true
+    },
+    {
+      "name": "Idle_Position_Offensive",
+      "duration": 1.8,
+      "loop": true
+    },
+    {
+      "name": "Marche",
+      "duration": 1.0,
+      "loop": true,
+      "speed": 1.4
+    },
+    {
+      "name": "Trot",
+      "duration": 0.91,
+      "loop": true,
+      "speed": 2.8
+    },
+    {
+      "name": "Course",
+      "duration": 0.72,
+      "loop": true,
+      "speed": 4.35
+    },
+    {
+      "name": "Sprint_Ailier",
+      "duration": 0.63,
+      "loop": true,
+      "speed": 6.6
+    },
+    {
+      "name": "Dribble_Controle",
+      "duration": 0.85,
+      "loop": true,
+      "speed": 2.15
+    },
+    {
+      "name": "Dribble_Pleine_Vitesse",
+      "duration": 0.75,
+      "loop": true,
+      "speed": 3.85
+    },
+    {
+      "name": "Pressing",
+      "duration": 0.8,
+      "loop": true,
+      "speed": 3.6
+    },
+    {
+      "name": "Reculer",
+      "duration": 1.04,
+      "loop": true,
+      "speed": 1.7
+    },
+    {
+      "name": "Pas_Chasses_Gauche",
+      "duration": 0.9,
+      "loop": true,
+      "speed": 1.6
+    },
+    {
+      "name": "Pas_Chasses_Droite",
+      "duration": 0.9,
+      "loop": true,
+      "speed": 1.6
+    },
+    {
+      "name": "Acceleration",
+      "duration": 0.7,
+      "loop": false
+    },
+    {
+      "name": "Freinage",
+      "duration": 0.78,
+      "loop": false
+    },
+    {
+      "name": "Demi_Tour_180",
+      "duration": 0.9,
+      "loop": false
+    },
+    {
+      "name": "Crochet_Gauche",
+      "duration": 0.82,
+      "loop": false
+    },
+    {
+      "name": "Crochet_Droite",
+      "duration": 0.82,
+      "loop": false
+    },
+    {
+      "name": "Feinte_Corps_Gauche",
+      "duration": 0.8,
+      "loop": false
+    },
+    {
+      "name": "Feinte_Corps_Droite",
+      "duration": 0.8,
+      "loop": false
+    },
+    {
+      "name": "Passement_Jambes_Droit",
+      "duration": 0.9,
+      "loop": false
+    },
+    {
+      "name": "Passement_Jambes_Gauche",
+      "duration": 0.9,
+      "loop": false
+    },
+    {
+      "name": "Tir_Droit",
+      "duration": 1.08,
+      "loop": false,
+      "contact": 0.626,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.625,
+      "contact_side": 0.155,
+      "contact_height": 0.109
+    },
+    {
+      "name": "Tir_Gauche",
+      "duration": 1.08,
+      "loop": false,
+      "contact": 0.626,
+      "contact_fraction": 0.58,
+      "foot": "L",
+      "contact_forward": 0.625,
+      "contact_side": -0.155,
+      "contact_height": 0.109
+    },
+    {
+      "name": "Frappe_Puissante",
+      "duration": 1.12,
+      "loop": false,
+      "contact": 0.65,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.657,
+      "contact_side": 0.164,
+      "contact_height": 0.135
+    },
+    {
+      "name": "Tir_Enroule",
+      "duration": 1.13,
+      "loop": false,
+      "contact": 0.655,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.559,
+      "contact_side": 0.205,
+      "contact_height": 0.105
+    },
+    {
+      "name": "Passe_Courte_Droite",
+      "duration": 0.8,
+      "loop": false,
+      "contact": 0.464,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.465,
+      "contact_side": 0.188,
+      "contact_height": 0.039
+    },
+    {
+      "name": "Passe_Courte_Gauche",
+      "duration": 0.8,
+      "loop": false,
+      "contact": 0.464,
+      "contact_fraction": 0.58,
+      "foot": "L",
+      "contact_forward": 0.465,
+      "contact_side": -0.188,
+      "contact_height": 0.039
+    },
+    {
+      "name": "Centre_Gauche",
+      "duration": 1.06,
+      "loop": false,
+      "contact": 0.615,
+      "contact_fraction": 0.58,
+      "foot": "L",
+      "contact_forward": 0.572,
+      "contact_side": -0.216,
+      "contact_height": 0.167
+    },
+    {
+      "name": "Centre_Droite",
+      "duration": 1.06,
+      "loop": false,
+      "contact": 0.615,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.572,
+      "contact_side": 0.216,
+      "contact_height": 0.167
+    },
+    {
+      "name": "Lob",
+      "duration": 0.99,
+      "loop": false,
+      "contact": 0.574,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.524,
+      "contact_side": 0.16,
+      "contact_height": 0.167
+    },
+    {
+      "name": "Reprise_Volee",
+      "duration": 1.05,
+      "loop": false,
+      "contact": 0.609,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": 0.637,
+      "contact_side": 0.156,
+      "contact_height": 0.337
+    },
+    {
+      "name": "Talonnade",
+      "duration": 0.87,
+      "loop": false,
+      "contact": 0.505,
+      "contact_fraction": 0.58,
+      "foot": "R",
+      "contact_forward": -0.032,
+      "contact_side": 0.071,
+      "contact_height": 0.041
+    },
+    {
+      "name": "Controle_Ballon_Droit",
+      "duration": 0.76,
+      "loop": false,
+      "contact": 0.39
+    },
+    {
+      "name": "Controle_Ballon_Gauche",
+      "duration": 0.76,
+      "loop": false,
+      "contact": 0.39
+    },
+    {
+      "name": "Saut",
+      "duration": 1.1,
+      "loop": false
+    },
+    {
+      "name": "Tete_Offensive",
+      "duration": 1.1,
+      "loop": false,
+      "contact": 0.62
+    },
+    {
+      "name": "Celebration_But",
+      "duration": 1.8,
+      "loop": false
+    }
+  ],
+  "engine_integration": {
+    "root_motion": "in_place",
+    "orientation": "glTF +Z forward, Y up",
+    "scale": "meters",
+    "ball": "separate physics ball; kick/receive timing in animations",
+    "note": "Godot AnimationPlayer: use loop for locomotion; trigger ball impulse at contact seconds; retarget humanoid skeleton if needed."
+  }
+}

@@ -1,0 +1,16 @@
+.godot/
+builds/
+*.apk
+*.aab
+*.pck
+*.bundle
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+.training_signing/
+__pycache__/

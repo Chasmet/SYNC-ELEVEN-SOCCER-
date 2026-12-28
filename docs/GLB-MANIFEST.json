@@ -1,0 +1,62 @@
+[
+  {
+    "path": "assets/Ballon.glb",
+    "bytes": 190228,
+    "sha256": "e81dbf203ab71fb84e0f708a807380015598dfea888cdb304b7e52860421d7ff"
+  },
+  {
+    "path": "team/players/CHK-Amadou-Kessan-Kit-V1.1.glb",
+    "bytes": 3830176,
+    "sha256": "f2a0cc885badbbb8220d44d2f1d355b62e848746aab5c04dd0daf27f8204c831"
+  },
+  {
+    "path": "team/players/CHK-Bastien-Derval-Kit-V1.1.glb",
+    "bytes": 3829268,
+    "sha256": "319e5bb9be6b1123e21c628a9ded68965c5358a00ca05db8c85786a62fcb2bf1"
+  },
+  {
+    "path": "team/players/CHK-Dario-Montel-Kit-V1.1.glb",
+    "bytes": 3812240,
+    "sha256": "479ffc0a875020dea715624d55d2ab7265942701e22801890605064be42b4a99"
+  },
+  {
+    "path": "team/players/CHK-Ilyes-Kerval-Kit-V1.1.glb",
+    "bytes": 3956604,
+    "sha256": "83b32f88efedc01ed0602ebb2ad9daf4dc6e0a18a1bd26e8949a0face8d36d5b"
+  },
+  {
+    "path": "team/players/CHK-Kenji-Arven-Kit-V1.1.glb",
+    "bytes": 3744264,
+    "sha256": "d7764bd70f9cafef96e291bc7a6ce596e1898500a8ed77656dd85c6619874532"
+  },
+  {
+    "path": "team/players/CHK-Lucas-Varen-Kit-V1.1.glb",
+    "bytes": 5157788,
+    "sha256": "4daf5ac6a88d52ed0dbd2bd2118a9df97a1f6b6a3010abf2e9fd8bd205926e2a"
+  },
+  {
+    "path": "team/players/CHK-Malik-Darsen-Kit-V1.1.glb",
+    "bytes": 5286492,
+    "sha256": "ad05972a4044121771c6c346dbd90338a411e1b914e4f7b92c82aff4ef96c82c"
+  },
+  {
+    "path": "team/players/CHK-Mateo-Valren-Kit-V1.1.glb",
+    "bytes": 5637068,
+    "sha256": "11b7f9116c0059f9307e12183b86d4101fc03189276efc8a16316a9a1fa0e600"
+  },
+  {
+    "path": "team/players/CHK-Milan-Rovek-Kit-V1.1.glb",
+    "bytes": 3788780,
+    "sha256": "c8206a9afdb813cd67b51f82356c09513132969c3cdba09e1d5d438c635e39ec"
+  },
+  {
+    "path": "team/players/CHK-Nohan-Sorel-Kit-V1.1.glb",
+    "bytes": 3808440,
+    "sha256": "cc52db8790f24b0f36820f289ca5f7e7b88820db8add2d35d4b24d37d15aec06"
+  },
+  {
+    "path": "team/players/CHK-Rayan-Velas-Kit-V1.1.glb",
+    "bytes": 3808996,
+    "sha256": "6a70c104069f71acbd6b2d61ad20dec234ac46feea70f728a86dbe8eea9c4ee4"
+  }
+]
