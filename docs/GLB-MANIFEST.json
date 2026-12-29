@@ -58,5 +58,195 @@
     "path": "team/players/CHK-Rayan-Velas-Kit-V1.1.glb",
     "bytes": 3808996,
     "sha256": "6a70c104069f71acbd6b2d61ad20dec234ac46feea70f728a86dbe8eea9c4ee4"
+  },
+  {
+    "path": "team/players/E6-09-Nikolai-Varek-Kit-Anime-V1.0.glb",
+    "bytes": 3848152,
+    "sha256": "927dae6b3f55f93fc2eadca332db8f99e0c8259d8d8bc6286831da6892249b72"
+  },
+  {
+    "path": "team/players/E6-10-Amin-Belhaj-Kit-Anime-V1.0.glb",
+    "bytes": 3831512,
+    "sha256": "bfc693cae9cde39d414d84965a86bd98078db4b0ba18db01d39d486693ef9ec2"
+  },
+  {
+    "path": "team/players/E6-11-Thiago-Serano-Kit-Anime-V1.0.glb",
+    "bytes": 3896924,
+    "sha256": "98739405afe321f75109e8b4969461455758c3da71de2b544ff14cbfc7a98935"
+  },
+  {
+    "path": "team/players/E6-12-Kwame-Adomel-Kit-Anime-V1.0.glb",
+    "bytes": 3888788,
+    "sha256": "afc9fd47b896a845da676ebc3d342ec1132cdefd05b3066517f1afd86601214a"
+  },
+  {
+    "path": "team/players/E6-13-Elias-Nordvik-Kit-Anime-V1.0.glb",
+    "bytes": 4104180,
+    "sha256": "c5bef46242fa44b24bf78d14a93a9a173debbfdaa0fa2934a6ed1aec3dc4bb6f"
+  },
+  {
+    "path": "team/players/E6-14-Mateus-Okoro-Kit-Anime-V1.0.glb",
+    "bytes": 3874876,
+    "sha256": "f8eb2fa5dfab466cbc596797064b70893805a440ddba7e4027d7a1a610ab349d"
+  },
+  {
+    "path": "team/players/E6-15-Arjun-Devran-Kit-Anime-V1.0.glb",
+    "bytes": 3826544,
+    "sha256": "e6b4afd645db101cf9983851122a31b75e87cc01474752889570213b6f7881f1"
+  },
+  {
+    "path": "team/players/E7-09-Oscar-Lindren-Kit-Anime-V1.0.glb",
+    "bytes": 3841072,
+    "sha256": "832579a30cebb0c94b9dd9dac4b9a37f191b7e58474db8b8d5bf33f860981644"
+  },
+  {
+    "path": "team/players/E7-10-Aksel-Banoro-Kit-Anime-V1.0.glb",
+    "bytes": 3868036,
+    "sha256": "5f925f2a2a5eadf128cdb99232c3dd86a55fc5bd873d515d34031524f3ef93ae"
+  },
+  {
+    "path": "team/players/E7-11-Matias-Corven-Kit-Anime-V1.0.glb",
+    "bytes": 3859464,
+    "sha256": "6beeb9c5a3d6e206c27ab1f6182f9ef25aa3d8ac2fd36c00dc2b12577a6fcfa2"
+  },
+  {
+    "path": "team/players/E7-12-Nabil-Sarven-Kit-Anime-V1.0.glb",
+    "bytes": 3904184,
+    "sha256": "f160d90fbb6d4029d5f4d2f8413ccf67891fa9211cc42daa64569c4cbbff508b"
+  },
+  {
+    "path": "team/players/E7-13-Felix-Varnau-Kit-Anime-V1.0.glb",
+    "bytes": 4086732,
+    "sha256": "fa1bb8541b4cbbb5d9ef126281d23c6a255558c4c5497a56a395208558c2566d"
+  },
+  {
+    "path": "team/players/E7-14-Jabari-Mavoko-Kit-Anime-V1.0.glb",
+    "bytes": 3919852,
+    "sha256": "8b159506b2ddd4266f42995d2dc43788c9818241299432bcd7a8f742855621f5"
+  },
+  {
+    "path": "team/players/E7-15-Soren-Deval-Kit-Anime-V1.0.glb",
+    "bytes": 3829532,
+    "sha256": "1fefd6e3c5a40cd48b205aad7d707e1aa4dce5873645c51a61f3049ad00d54a3"
+  },
+  {
+    "path": "team/equipment/EQ-07-Glaciere-Hydratation-V1.0.glb",
+    "bytes": 377036,
+    "sha256": "81f23fea6cecc2360a690d885d65bdb60ceffc9134e2b9c6d9cf7ebf3a43d0b6"
+  },
+  {
+    "path": "team/equipment/EQ-02-Drapeau-Corner-Souple-V1.0.glb",
+    "bytes": 182932,
+    "sha256": "fa67c37b4755912b25df69a98dd7fd1d01de0fd468619c5608c1b0071489be2b"
+  },
+  {
+    "path": "team/equipment/EQ-06-Civiere-Pliante-V1.0.glb",
+    "bytes": 104516,
+    "sha256": "2fe8f516a866b3c7076197649d8174307fd8c92e72c1728e993e6afeeff831bb"
+  },
+  {
+    "path": "team/equipment/EQ-05-Chariot-Ballons-V1.0.glb",
+    "bytes": 545816,
+    "sha256": "62199080c8e88178a3d1555ccd95fc9fe11f0f46e0d6fabccb9db91584e4e4eb"
+  },
+  {
+    "path": "team/equipment/EQ-01-But-Filet-Dynamique-V1.0.glb",
+    "bytes": 2217356,
+    "sha256": "986f4a173b96a0d8367f786dbd4426bf22ac54a9603a97542d82a19c6dc6190f"
+  },
+  {
+    "path": "team/equipment/EQ-08-Mannequin-Entrainement-V1.0.glb",
+    "bytes": 283800,
+    "sha256": "1b8456221ec221dfc1f1105d5cc1fcd64b17cd5f171105e15b6f934b411651dc"
+  },
+  {
+    "path": "team/equipment/EQ-04-Panneau-LED-V1.0.glb",
+    "bytes": 659848,
+    "sha256": "fb54e24383d1221e4d3291115e17b6e0ac2ebde4feadba45841a2320d2ca9d0c"
+  },
+  {
+    "path": "team/equipment/EQ-03-Banc-Remplacants-V1.0.glb",
+    "bytes": 571624,
+    "sha256": "97fbaa0de4b43fb9660ab5949c20879e6a053c3096e763aa7353283b24131afc"
+  },
+  {
+    "path": "team/players/E6-01-Dario-Mersal-Kit-Anime-V1.0.glb",
+    "bytes": 4119748,
+    "sha256": "9b0738d4bfece3c62fc4fc31b1f1ce21fe807e06b160218e1f4a16a5f38d32c3"
+  },
+  {
+    "path": "team/players/E6-02-Sami-Norell-Kit-Anime-V1.0.glb",
+    "bytes": 3840612,
+    "sha256": "cf84566d504d241b595cf05bc5128a42ab69a2dcee42c344084d941ae22ab759"
+  },
+  {
+    "path": "team/players/E6-03-Tobias-Kadeh-Kit-Anime-V1.0.glb",
+    "bytes": 3843644,
+    "sha256": "832b13afd75c8d6c2cf51aa0afd7b41c900d05c52638fffe1ded8687595fedd7"
+  },
+  {
+    "path": "team/players/E6-04-Miroslav-Zorvan-Kit-Anime-V1.0.glb",
+    "bytes": 3846988,
+    "sha256": "55d48b4b4ab5cabdd0fc2983d41b1b24786b9e759ab00420999d4bfb9920caa1"
+  },
+  {
+    "path": "team/players/E6-05-Ren-Itohara-Kit-Anime-V1.0.glb",
+    "bytes": 3798448,
+    "sha256": "b3d0f0ad7cd64f146b41ddeda3a74a4436efe0acddae8e91e158a83a1b5b293e"
+  },
+  {
+    "path": "team/players/E6-06-Ibrahim-Saore-Kit-Anime-V1.0.glb",
+    "bytes": 3859992,
+    "sha256": "d755051e49bc1eb12d564c45db90b61f10076b313808930f4677b5a33529609b"
+  },
+  {
+    "path": "team/players/E6-07-Gabriel-Altino-Kit-Anime-V1.0.glb",
+    "bytes": 3825388,
+    "sha256": "e62c6355bdae1e35673014f26ce37da8732f73b848102a1d9f78a4aa66743e1f"
+  },
+  {
+    "path": "team/players/E6-08-Jalen-Crosven-Kit-Anime-V1.0.glb",
+    "bytes": 3906280,
+    "sha256": "bd417c31620044974e362e4a7fedcac516eb7fc711dd3667bfb63a9c6c645cd4"
+  },
+  {
+    "path": "team/players/E7-01-Lucan-Verdan-Kit-Anime-V1.0.glb",
+    "bytes": 4136436,
+    "sha256": "d3da047994965e00c31fdc40b284f8fc0e795e3bc3520416d4b0a9ff7c989f06"
+  },
+  {
+    "path": "team/players/E7-02-Ismael-Denko-Kit-Anime-V1.0.glb",
+    "bytes": 3821728,
+    "sha256": "9ac69539d61b3593d163749571c79562ec23f13dbea686175530838a1b388cae"
+  },
+  {
+    "path": "team/players/E7-03-Aleks-Petrenov-Kit-Anime-V1.0.glb",
+    "bytes": 3862656,
+    "sha256": "b56cf111a5550b7104b9435210805b8f214938c30d28b92e255e282e2bd43527"
+  },
+  {
+    "path": "team/players/E7-04-Hugo-Marcellin-Kit-Anime-V1.0.glb",
+    "bytes": 3929440,
+    "sha256": "c4a7661352845392f19bd13b5adbf74e927630bf3509fdbcb6964cac16bd9ba7"
+  },
+  {
+    "path": "team/players/E7-05-Kaito-Moriyen-Kit-Anime-V1.0.glb",
+    "bytes": 3800248,
+    "sha256": "7beb602ca6e6cdcc1ae6282284783e6ee8479191a160a59b372708163cdd4a07"
+  },
+  {
+    "path": "team/players/E7-06-Rafael-Sendor-Kit-Anime-V1.0.glb",
+    "bytes": 3839780,
+    "sha256": "f2b5c8615ae7f9d9a642b3f0aba4987cbde8d4f1c727a84aba483f841e355c5b"
+  },
+  {
+    "path": "team/players/E7-07-Omar-Elvani-Kit-Anime-V1.0.glb",
+    "bytes": 3835792,
+    "sha256": "4764528857a747f6e2933149be54fc6e93805f67a5f31287b4b23c31f5814dfe"
+  },
+  {
+    "path": "team/players/E7-08-Dante-Kelvar-Kit-Anime-V1.0.glb",
+    "bytes": 3831540,
+    "sha256": "f0cd679287faa2325e0f7ea706b3ff5149dacf9b922aa2bd767cddd1ae4acfef"
   }
 ]
