@@ -18,7 +18,7 @@ func _initialize() -> void:
 func run_test() -> void:
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	root.content_scale_size = Vector2i(720,1560)
-	var lab = load("res://Main.tscn").instantiate()
+	var lab = load("res://Individual.tscn").instantiate()
 	root.add_child(lab)
 	await frames(25)
 	var p:LabPlayer = lab.player
@@ -36,8 +36,8 @@ func run_test() -> void:
 			await physics_frame
 			max_dist = maxf(max_dist,distance(p,b))
 	print("Max dribble distance on four turns: ",max_dist)
-	check(b.touch_count >= 4,"dribble uses discrete contacts")
-	check(p.possession and max_dist < 1.65,"discrete contacts survive four sharp changes of direction")
+	check(b.touch_count >= 4,"dribble uses bounded control impulses")
+	check(p.possession and max_dist < 1.65,"assisted control survives four sharp changes of direction")
 	lab.sprint_button.button_pressed = true
 	await frames(100)
 	check(p.possession and distance(p,b)<1.65,"sprint dribble stays within reach")
@@ -48,8 +48,12 @@ func run_test() -> void:
 	lab.place_ball()
 	await frames(5)
 	p.queue_action("Tir_Droit",20,2,0,"Test tir",p.direction)
-	await frames(90)
-	check(not p.possession and b.linear_velocity.length() > 9.0,"shot releases independent ball")
+	var launched := false
+	for i in range(90):
+		await physics_frame
+		if b.last_hit_kind == "Test tir" and not p.possession and b.linear_velocity.length() > 9.0:
+			launched = true
+	check(launched,"shot releases independent ball before any goal/net collision")
 	# Place the ball five metres away and verify recovery is actual locomotion.
 	lab.reset_all()
 	await frames(10)
@@ -68,3 +72,4 @@ func run_test() -> void:
 	check(not lab.updater.valid_manifest({"package":"foreign.app","version_code":5,"sha256":"a".repeat(64),"apk_url":"https://example.com/update.apk"}),"updater rejects foreign package")
 	print("FAILED TESTS: ",failures)
 	quit(failures)
+
