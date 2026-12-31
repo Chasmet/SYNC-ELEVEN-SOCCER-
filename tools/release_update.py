@@ -72,6 +72,7 @@ if a.prepare_only:sys.exit(0)
 out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 run(a.godot,"--headless","--path",stage,"--editor","--import","--quit")
 run(a.godot,"--headless","--path",stage,"--script","res://tests/test_team.gd","--fixed-fps","60")
+run(a.godot,"--headless","--path",stage,"--script","res://tests/test_dribble.gd","--fixed-fps","60")
 export=out/f"training-{a.version_name}-export.zip"
 run(a.godot,"--headless","--path",stage,"--export-pack","Android",export)
 apk=out/f"CHK-Football-Lab-Training-{a.version_name}-arm64.apk"
@@ -82,3 +83,4 @@ if apk_url:
     data={"package":"com.sync30.footballlab.training","version_code":a.version_code,"version_name":a.version_name,"apk_url":apk_url,"sha256":digest}
     (out/"update.json").write_text(json.dumps(data,indent=2)+"\n")
     print("Manifest staged; publish APK and metadata only after Android installation is verified.")
+

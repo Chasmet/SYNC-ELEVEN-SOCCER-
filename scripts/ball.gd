@@ -18,6 +18,56 @@ var last_contact_position := Vector3.ZERO
 var prior_vertical := 0.0
 var was_grounded := false
 
+# Assisted possession is a local, bounded velocity controller, not a parent
+# attachment or a position override. Free shots remain ordinary rigid physics.
+const CONTROL_REACH := 1.35
+const CONTROL_HEIGHT := 0.34
+const CONTROL_ACCEL := 48.0
+const CONTROL_GAIN := 9.0
+var control_touch_clock := 0.0
+
+func planar(v: Vector3) -> Vector3:
+	return Vector3(v.x, 0.0, v.z)
+
+func can_control(center: Vector3, reach: float = CONTROL_REACH) -> bool:
+	var relative := global_position - center
+	return not reset_requested and relative.y >= -0.15 and relative.y <= CONTROL_HEIGHT and planar(relative).length() <= reach
+
+func guide(center: Vector3, heading: Vector3, carrier_velocity: Vector3, dt: float) -> bool:
+	if not can_control(center) or free_timer > 0.0:
+		return false
+	var forward := planar(heading).normalized()
+	if forward.is_zero_approx():
+		return false
+	var motion := planar(carrier_velocity)
+	var speed := motion.length()
+	# Short touches at walking pace; a slightly longer lead while running.
+	var lead := lerpf(0.43, 0.68, clampf(speed / 5.2, 0.0, 1.0))
+	var desired := center + forward * lead
+	var error := planar(desired - global_position)
+	var wanted := (motion + error * CONTROL_GAIN).limit_length(minf(7.5, maxf(2.4, speed + 1.8)))
+	var difference := (wanted - planar(linear_velocity)).limit_length(CONTROL_ACCEL * dt)
+	# No vertical impulse: the ball rolls on the turf and can still be tackled.
+	if difference.length_squared() > 0.000001:
+		sleeping = false
+		apply_central_impulse(difference * mass)
+	controlled = true
+	control_touch_clock = maxf(0.0, control_touch_clock - dt)
+	if difference.length_squared() > 0.0025 and control_touch_clock <= 0.0:
+		touch_count += 1
+		last_contact_position = global_position
+		control_touch_clock = 0.11 if speed > 3.5 else 0.16
+	return true
+
+func cushion(center: Vector3, dt: float) -> void:
+	# Arrest the previous dribble as the kicking animation prepares.
+	if can_control(center) and free_timer <= 0.0:
+		var brake := (-planar(linear_velocity)).limit_length(CONTROL_ACCEL * dt)
+		if brake.length_squared() > 0.000001:
+			sleeping = false
+			apply_central_impulse(brake * mass)
+
+
 func _ready() -> void:
 	mass = 0.43
 	gravity_scale = 1.0
@@ -60,6 +110,7 @@ func launch(direction: Vector3, speed: float, lift: float, spin: float = 0.0, ki
 	sleeping = false
 	free_timer = 0.7
 	controlled = false
+	control_touch_clock = 0.0
 	var desired := d*speed + Vector3.UP*lift
 	# One discrete impulse at foot contact. Never change the ball's position.
 	apply_central_impulse((desired - linear_velocity)*mass)
@@ -86,6 +137,7 @@ func reset_to(p: Vector3) -> void:
 	reset_requested = true
 	free_timer = 0
 	controlled = false
+	control_touch_clock = 0.0
 	sleeping = false
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
@@ -124,3 +176,4 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var drag := -v*v.length()*0.017
 		var magnus := state.angular_velocity.cross(v)*0.008 if enable_magnus else Vector3.ZERO
 		state.linear_velocity += (drag+magnus.limit_length(2.8))*state.step
+

@@ -172,6 +172,7 @@ func reset_at(p: Vector3) -> void:
 	facing = direction
 	control_direction = direction
 	possession = false
+	last_touch_age = 10.0
 	auto_chase = false
 	visual.rotation.y = PI
 	toes_valid = false
@@ -187,7 +188,7 @@ func queue_action(clip: String, speed: float, lift: float, spin: float, kind: St
 	var range_: float = e.get("contact_forward",0.60 if speed > 12 else 0.45)
 	var lateral: float = e.get("contact_side",-0.15 if foot == 0 else 0.15)
 	# Align the roots to boot/ball contact position, not to an arbitrary radius.
-	action = {"clip":clip,"phase":"approach" if speed > 0 else "strike","elapsed":0.0,"approach_time":0.0,"duration":e.get("duration",0.75),"speed":speed,"lift":lift,"spin":spin,"kind":kind,"hit":false,"aim":kick_dir,"foot":foot,"range":range_,"lateral":lateral}
+	action = {"clip":clip,"phase":"approach" if speed > 0 else "strike","elapsed":0.0,"approach_time":0.0,"duration":e.get("duration",0.75),"speed":speed,"lift":lift,"spin":spin,"kind":kind,"hit":false,"aim":kick_dir,"foot":foot,"range":range_,"lateral":lateral,"settle":possession and assist}
 	if speed > 0:
 		if not is_instance_valid(ball) or flat(ball.global_position-global_position).length() > (1.65 if assist else 1.15) or ball.global_position.y-global_position.y > 0.45:
 			action.clear()
@@ -259,8 +260,11 @@ func _physics_process(dt: float) -> void:
 		distance = flat(offset).length()
 		low = offset.y < 0.33 and offset.y > -0.2
 	var speed := (6.6 if sprint else 4.35)*speed_multiplier
-	var close_ball := contact_enabled and low and ball.free_timer <= 0.0 and distance < 1.45
-	possession = close_ball and (last_touch_age < 0.85 or distance < 0.65) and action.is_empty() and assist
+	var close_ball := contact_enabled and low and is_instance_valid(ball) and ball.free_timer <= 0.0 and distance < LabFootball.CONTROL_REACH
+	var had_possession := possession
+	possession = close_ball and action.is_empty() and assist and not preview_mode and not reception_mode and (had_possession or (distance < 0.72 and flat(ball.linear_velocity-velocity).length() < 7.0))
+	if possession and auto_chase:
+		auto_chase = false
 	if auto_chase:
 		var lead := flat(ball.linear_velocity)*clampf(distance/12.0,0.0,0.4)
 		var chase := flat(offset)+lead
@@ -279,6 +283,7 @@ func _physics_process(dt: float) -> void:
 			speed = 0.0
 	elif not action.is_empty():
 		if action.phase == "approach":
+			if action.get("settle",false): ball.cushion(global_position,dt)
 			action.approach_time += dt
 			direction = action.aim
 			var target_root: Vector3 = ball.global_position-direction*float(action.range)-right_of(direction)*float(action.lateral)
@@ -295,32 +300,14 @@ func _physics_process(dt: float) -> void:
 		else:
 			speed = 0.0
 			wish = Vector3.ZERO
-	elif not manual and not preview_mode and assist and close_ball and last_touch_age < 0.95 and flat(ball.linear_velocity).length() > 0.45 and distance > 0.35:
-		# Follow one last step to cushion a rolling ball when releasing the stick.
-		direction = flat(offset).normalized()
-		wish = direction
-		speed = minf(3.4,maxf(0.35,flat(ball.linear_velocity).length()+(distance-0.4)*4.5))
 	elif wish.length() > 0.1:
 		direction = wish.normalized()
-		if close_ball and assist:
-			var forward := flat(offset).dot(direction)
-			if distance < 1.15 and forward < distance*0.42 and distance > 0.30:
-				# Step toward the loose ball before changing direction. The next
-				# foot contact sends it along the stick direction.
-				direction = flat(offset).normalized()
-				wish = direction * minf(1.0,dribble_intent.length())
-				speed = minf(2.0,maxf(0.3,(distance-0.3)*5.0))
-			elif forward > -0.08:
-				speed = minf(speed,4.4 if sprint else 2.8)
-				# Slow only the running player until the next boot contact, never
-				# draw the ball toward a target or attach it to the player.
-				var bv := flat(ball.linear_velocity).dot(direction)
-				if forward < 0.40:
-					speed = minf(speed,maxf(0.10,bv-0.65))
-				elif forward < 0.65:
-					speed = minf(speed,maxf(0.55,bv+0.18))
-				else:
-					speed = minf(speed,maxf(1.0,bv+(forward-0.55)*5.0))
+		if possession:
+			speed = minf(speed,5.1 if sprint else 3.65)
+			# Turn with the ball using the same body orientation as the feet.
+			# Shorten strides on sharp turns rather than running away from it.
+			if facing.dot(direction) < 0.35:
+				speed *= 0.68
 	if preview_mode: speed = 0.0
 	if not intended_facing.is_zero_approx() and action.is_empty() and not manual and not reception_mode:
 		direction = intended_facing.normalized()
@@ -337,7 +324,7 @@ func _physics_process(dt: float) -> void:
 	position.z = clampf(position.z,-52.2,52.2)
 	gait_speed = flat(velocity).length()
 	if not preview_mode and (action.is_empty() or action.phase == "approach"):
-		play_locomotion(maxf(gait_speed,0.65) if close_ball and manual and assist else gait_speed,close_ball and assist)
+		play_locomotion(gait_speed,possession)
 	if is_instance_valid(anim):
 		anim.advance(dt)
 	var now_toes := sample_toes()
@@ -392,7 +379,11 @@ func _physics_process(dt: float) -> void:
 			if action.speed > 0 and not action.hit:
 				action_feedback.emit("Frappe manquée • aucun contact")
 			action.clear()
-	elif action.is_empty() and not preview_mode and close_ball and touch_timer <= 0:
+	elif possession and action.is_empty() and not preview_mode and not reception_mode:
+		possession = ball.guide(global_position,facing,flat(velocity),dt)
+		if possession:
+			last_touch_age = 0.0
+	elif action.is_empty() and not preview_mode and close_ball and not assist and touch_timer <= 0:
 		var moving := manual and dribble_intent.length() > 0.1 and gait_speed > 0.075
 		var toward := dribble_intent.normalized() if moving else flat(offset).normalized()
 		var best := 999.0
@@ -407,7 +398,7 @@ func _physics_process(dt: float) -> void:
 				best = d
 				foot = i
 				contact = t
-		var radius := 0.255 if assist else 0.17
+		var radius := 0.17
 		if foot >= 0 and best < radius and (moving and flat(offset).dot(facing) > -0.06 or not moving and flat(ball.linear_velocity).length() > 0.5):
 			var target_speed := (4.65 if sprint else 3.05) * clampf(dribble_intent.length(),0.55,1.0) if moving else 0.0
 			if moving and toward.dot(facing) < 0.42:
@@ -416,10 +407,11 @@ func _physics_process(dt: float) -> void:
 			last_touch_foot = foot
 			last_touch_age = 0
 			touch_timer = 0.17 if sprint else 0.23
-			possession = true
+			possession = false
 			if auto_chase:
 				auto_chase = false
 	if is_instance_valid(ball) and contact_enabled:
 		ball.controlled = possession
 	toes = now_toes
 	toes_valid = true
+

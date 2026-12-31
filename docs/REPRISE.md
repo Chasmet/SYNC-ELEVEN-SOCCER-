@@ -19,3 +19,12 @@ Dépôt désigné par le propriétaire : https://github.com/Chasmet/SYNC-ELEVEN-
 
 ## Tenues
 Les GLB V1.1 utilisent les masques de vêtements et les UV de marquage. `CHKClubKits.apply(player, "CHK", "home", nom, numero)` (ou away, third, keeper) crée des matériaux propres à chaque instance. Les couleurs, nom, numéro et écusson sont appliqués par le shader sans modifier la peau, le squelette ni les animations. `team/training_player.gd` applique actuellement home/keeper à CHK, third à EXEMPLE. Un sélecteur domicile/extérieur/tiers dans les menus reste à implémenter. Contrôler que les couleurs des équipes sont distinctes.
+
+
+## Correctif conduite de balle — 31 décembre 2026
+- Cause : impulsions de dribble fixes trop espacées et non asservies à la position/vitesse du joueur, avec perte de possession sur les virages et les arrêts.
+- `scripts/ball.gd` : guidage physique borné à proximité (1,35 m ; ballon bas), correction progressive à chaque tick, vitesse adaptée au déplacement, arrêt contrôlé, aucun repositionnement automatique pendant le dribble. Les contacts assistés sont des impulsions de guidage et non des contacts anatomiques exacts.
+- `scripts/player.gd` : possession conservée tant que le ballon est à portée ; rotation et course adaptées ; assistance désactivable ; stabilisation pendant la préparation de la frappe.
+- `team/training.gd` et `team/training_player.gd` : même moteur de conduite pour porteur sélectionné et IA, sprint en possession, changement de direction, récupération, interceptions et frappe libérant le ballon.
+- Régression Godot 4.8 (`tests/test_dribble.gd`) : six virages dont demi-tour, sprint, arrêt, tir animé individuel, tir collectif, indépendance du ballon. Écart maximal mesuré ~0,76 m dans les deux modes, 0 échec. `tests/test_portrait_control.gd` et `tests/test_team.gd` : 0 échec. Pour les essais collectifs locaux, les modèles non téléchargés ont été remplacés uniquement dans le dossier temporaire de test par le GLB original Nohan ; aucun asset de production n'est remplacé dans GitHub. Les essais sur appareil et avec tous les modèles réels restent nécessaires.
+- `tools/release_update.py` exécute la nouvelle régression avant export Android. Aucun APK signé, numéro de version, package ou canal de mise à jour n'a été changé. Reprendre la procédure de signature ci-dessus avant diffusion.

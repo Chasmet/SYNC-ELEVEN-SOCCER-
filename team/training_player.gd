@@ -116,7 +116,7 @@ func steer(target: Vector3, speed: float, dt: float, carrying: bool) -> void:
 	var wish:=flat(target).limit_length(1.0)
 	intent=wish
 	pace=speed
-	if action_remaining>0.0: wish*=0.25
+	if action_remaining>0.0: wish=Vector3.ZERO
 	if wish.length()>0.07:
 		heading=wish.normalized()
 		visual.rotation.y=lerp_angle(visual.rotation.y,atan2(heading.x,heading.z),minf(1,dt*12.0))
@@ -136,3 +136,4 @@ func steer(target: Vector3, speed: float, dt: float, carrying: bool) -> void:
 	elif moving<5.2: play("Course")
 	else: play("Sprint_Ailier")
 	if animation: animation.speed_scale=clampf(moving/4.0,0.75,1.3) if moving>0.25 else 1.0
+

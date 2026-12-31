@@ -291,21 +291,22 @@ func handle_kick(dt: float) -> void:
 
 func choose_owner(dt: float) -> void:
 	release_lock=maxf(0,release_lock-dt)
+	if ball.reset_requested: return
 	if owner_player:
-		var d:=flat(owner_player.position-ball.position).length()
-		if d>1.3 or ball.position.y>0.9:
+		if not ball.can_control(owner_player.global_position):
 			owner_player=null
+			ball.controlled=false
 			hold_timer=0.0
 		else:
 			hold_timer+=dt
 			return
-	if release_lock>0 or ball.position.y>0.48: return
+	if release_lock>0 or ball.reset_requested or ball.position.y>LabFootball.CONTROL_HEIGHT: return
 	var winner:TrainingPlayer
-	var best:=0.86
+	var best:=0.76
 	for p in players:
 		if p.cooldown>0: continue
 		var d:=flat(p.position-ball.position).length()
-		if d<best:
+		if d<best and flat(ball.linear_velocity-p.velocity).length()<13.0:
 			best=d
 			winner=p
 	if winner:
@@ -322,16 +323,21 @@ func choose_owner(dt: float) -> void:
 		status.text="Contrôle • "+str(winner.data.nom)
 
 func dribble(dt: float) -> void:
-	if not owner_player or not pending.is_empty(): return
+	if not owner_player:
+		ball.controlled=false
+		return
 	var p:=owner_player
-	p.control_time=maxf(0,p.control_time-dt)
-	if p.control_time>0: return
-	var desired:=p.position+p.heading*0.52+flat(p.velocity)*0.12
-	var delta:=flat(desired-ball.position)
-	if flat(p.position-ball.position).length()<1.10:
-		var target_velocity:Vector3=(delta*5.2+flat(p.velocity)*0.80).limit_length(5.8)
-		ball.tap(target_velocity.normalized(),target_velocity.length(),ball.position,target_velocity.length()<0.5)
-		p.control_time=0.13
+	if not pending.is_empty():
+		ball.cushion(p.global_position,dt)
+		return
+	var body_heading := Vector3(sin(p.visual.rotation.y),0,cos(p.visual.rotation.y))
+	if not ball.guide(p.global_position,body_heading,p.velocity,dt):
+		# A reset is pending immediately after kick-off, not a loss of possession.
+		if not ball.reset_requested:
+			owner_player=null
+			ball.controlled=false
+			hold_timer=0.0
+		return
 	# Physical interception only at close range. No teleportation of the ball.
 	if hold_timer>0.38 and (opposition_pressing or p.team==1):
 		var opp:=closest(1-p.team,ball.position,true)
@@ -417,7 +423,10 @@ func _physics_process(dt: float) -> void:
 			var target:=ai_target(p,attack0 if p.team==0 else attack1)
 			wish=flat(target-p.position).limit_length(1.0)
 			if flat(target-p.position).length()<0.35: wish=Vector3.ZERO
-		if p==owner_player: speed=minf(speed,3.9 if p==selected else 3.2)
+		if p==owner_player:
+			speed=minf(speed,(5.1 if sprint.button_pressed or Input.is_physical_key_pressed(KEY_SHIFT) else 3.65) if p==selected else 3.2)
+			if not wish.is_zero_approx() and p.heading.dot(wish.normalized())<0.35:
+				speed*=0.68
 		p.steer(wish,speed,dt,p==owner_player)
 	handle_kick(dt)
 	choose_owner(dt)
@@ -461,3 +470,4 @@ func _process(dt: float) -> void:
 	var desired:=center+Vector3(0,17,15) if camera_mode==0 else center+Vector3(0,29,25)
 	camera.position=camera.position.lerp(desired,minf(1.0,dt*5.0))
 	camera.look_at(center+Vector3(0,0,-4.5))
+
